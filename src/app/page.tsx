@@ -28,9 +28,11 @@ import {
   User,
   LogOut,
   Plus,
-  Trash2
+  Trash2,
+  Users
 } from 'lucide-react'
 import AuthModal from '@/components/auth-modal'
+import CrewAIManager from '@/components/crewai-manager'
 
 const predefinedPrompts = [
   {
@@ -99,6 +101,7 @@ export default function VortexCoder() {
   const [agents, setAgents] = useState(mockAgents)
   const [isAdminPanelOpen, setIsAdminPanelOpen] = useState(false)
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false)
+  const [isCrewAIManagerOpen, setIsCrewAIManagerOpen] = useState(false)
   const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [user, setUser] = useState<{ email: string; username: string } | null>(null)
 
@@ -191,6 +194,22 @@ export default function VortexCoder() {
                       </TooltipTrigger>
                       <TooltipContent>
                         <p>Administration</p>
+                      </TooltipContent>
+                    </Tooltip>
+                    
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <Button 
+                          variant="ghost" 
+                          size="icon" 
+                          className="text-purple-300 hover:text-white hover:bg-purple-500/20"
+                          onClick={() => setIsCrewAIManagerOpen(true)}
+                        >
+                          <Users className="h-5 w-5" />
+                        </Button>
+                      </TooltipTrigger>
+                      <TooltipContent>
+                        <p>Gestion des CrewAI</p>
                       </TooltipContent>
                     </Tooltip>
                     
@@ -528,6 +547,27 @@ export default function VortexCoder() {
             <Separator className="bg-purple-500/20" />
             
             <div>
+              <h3 className="text-lg font-semibold text-purple-300 mb-4">Orchestration CrewAI</h3>
+              <div className="space-y-4">
+                <div className="flex items-center justify-between p-4 rounded-lg bg-black/20 border border-purple-500/20">
+                  <div>
+                    <h4 className="text-purple-300 font-medium">Gestion des CrewAI</h4>
+                    <p className="text-purple-200 text-sm">Configurez vos équipes d'agents IA spécialisés</p>
+                  </div>
+                  <Button 
+                    className="bg-purple-600 hover:bg-purple-700"
+                    onClick={() => setIsCrewAIManagerOpen(true)}
+                  >
+                    <Users className="h-4 w-4 mr-2" />
+                    Gérer
+                  </Button>
+                </div>
+              </div>
+            </div>
+            
+            <Separator className="bg-purple-500/20" />
+            
+            <div>
               <h3 className="text-lg font-semibold text-purple-300 mb-4">Thèmes graphiques</h3>
               <div className="grid grid-cols-2 gap-4">
                 <Card className="bg-gradient-to-br from-gray-900 via-purple-900 to-violet-900 border-purple-500/20 cursor-pointer">
@@ -566,6 +606,12 @@ export default function VortexCoder() {
       <AuthModal 
         isOpen={isAuthModalOpen} 
         onClose={() => setIsAuthModalOpen(false)} 
+      />
+
+      {/* Gestionnaire de CrewAI */}
+      <CrewAIManager 
+        isOpen={isCrewAIManagerOpen} 
+        onClose={() => setIsCrewAIManagerOpen(false)} 
       />
     </div>
   )
